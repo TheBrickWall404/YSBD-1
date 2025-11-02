@@ -17,11 +17,10 @@
  * @brief Heap file header containing metadata about the file organization
  */
 typedef struct HeapFileHeader {
-    char heapID[4]; // "HEAP"
-    int recordSize; // = sizeof(Record)
     int totalBlocks;
     int totalRecords;
-
+    int finalblock;
+    int capacity;
 } HeapFileHeader;
 
 /**
@@ -34,6 +33,7 @@ typedef struct HeapFileIterator{
     int totalBlocks;
     int search_id;
     BF_Block *block;
+    int pinned;     // 0 = no pinned  1 = pinned
 } HeapFileIterator;
 
 /**
@@ -42,7 +42,7 @@ typedef struct HeapFileIterator{
 
 typedef struct PageHeader {
     int recordCount;
-    int capacity;
+   
 } PageHeader;
 
 #endif /* HP_FILE_STRUCTS_H */
